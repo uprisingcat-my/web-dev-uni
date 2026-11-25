@@ -8,10 +8,15 @@
         // objects
         function run() {
             // create an object (cthulhu) with two attributes (name & age)
-            const cthulhu = {
-                name : "Nyaruko",
-                age : 99999
-            }
+            // const cthulhu = {
+            //     name : "Nyaruko",
+            //     age : 99999
+            // }
+                // method 2: create and empty object first and then assign
+                const cthulhu = {};
+                cthulhu.name = "Nyaruko";
+                cthulhu.age = 99999;
+
 
             // accessing the attributes of object using dot (.)
             console.log(cthulhu.name + " is " + cthulhu.age + " years old.");
