@@ -8,20 +8,26 @@
         // objects
         function run() {
             // create an object (cthulhu) with two attributes (name & age)
-            // const cthulhu = {
-            //     name : "Nyaruko",
-            //     age : 99999
-            // }
+            const cthulhu = {
+                name : "Nyaruko",
+                age : 99999,
+                intro : function() {
+                    return this.name + " is " + this.age + " years old.";
+                }
+
+            }
                 // method 2: create and empty object first and then assign attributes
-                const cthulhu = {};
-                cthulhu.name = "Nyaruko";
-                cthulhu.age = 99999;
+                // const cthulhu = {};
+                // cthulhu.name = "Nyaruko";
+                // cthulhu.age = 99999;
 
 
             // accessing the attributes of object using dot (.)
-            console.log(cthulhu.name + " is " + cthulhu.age + " years old.");
+            // console.log(cthulhu.name + " is " + cthulhu.age + " years old.");
 
-            let html = cthulhu.name + " is " + cthulhu.age + " years old.";
+            console.log(cthulhu.intro());
+            // let html = cthulhu.name + " is " + cthulhu.age + " years old.";
+            let html = cthulhu.intro();
             document.getElementById("details").innerHTML = html;
         }
     </script>
