@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // objects
+        function run() {
+            // common function for all human
+            function common_intro(){
+                return this.name + " is " + this.age + " years old.";
+            }
+            const cthulhu = {
+                name : "Nyaruko",
+                age : 99999,
+                intro : common_intro //assign the function to attribute of object
+
+            }
+
+            console.log(cthulhu.intro());
+            let html = cthulhu.intro();
+            document.getElementById("details").innerHTML = html;
+        }
+    </script>
+</head>
+<body>
+    <h1>JSON-tutorial</h1>
+
+    <div id="result">
+        <p id="details"></p>
+    </div>
+    <script>
+        const div = document.querySelector("#result");
+        const button = document.createElement("button");
+        button.textContent = "details";
+        button.addEventListener("click",()=>run());
+        div.appendChild(button);
+    </script>
+</body>
+</html>
