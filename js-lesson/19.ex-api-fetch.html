@@ -6,7 +6,18 @@
     <title>Document</title>
 </head>
 <body>
+    <form>
+        <input type="text" id="search-box">
+        <button id="search">search</button>
+    </form>
+        <table id="result"></table>
     <script>
+        const button = document.querySelector("#search");
+        button.addEventListener("click",(e)=>{
+            console.log("end");
+            e.preventDefault();
+            run();
+        });
         function run() {
             const search = document.querySelector("#search-box");
             const string = search.value;
@@ -63,18 +74,6 @@
                 console.log("error",error);
             });
         }   
-        // const button = document.getElementById("#search");
-        // button.addEventListener("click",(e)=>{
-        //     e.preventDefault();
-        //     run();
-        // });
-
     </script>
-    
-    <!-- <form> -->
-        <input type="text" id="search-box">
-        <button id="search" onclick="run();">search</button>
-    <!-- </form> -->
-        <table id="result"></table>
 </body>
 </html>
