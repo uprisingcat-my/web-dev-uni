@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function run() {
+            const search = document.querySelector("#search-box");
+            const string = search.value;
+            // fetch data api
+            fetch(`https://api.tvmaze.com/search/shows?q=${string}`)
+            .then(response => response.json())
+            .then(data =>{
+                //data is now a JavaScript array of objects
+                console.log(data);
+                
+                //display each show object
+                data.forEach(item => {
+                    //Access the show object
+                    const showData = item.show;
+                    console.log(showData);
+                    console.log("Name:"+showData.name);
+                    console.log("Language:"+showData.language);
+                    console.log("Genre:"+showData.genres);
+                    console.log("Rating:"+showData.rating.average);
+                    console.log("-----------------------------");
+                });
+            })
+            .catch(error => {
+                console.log("error",error);
+            });
+        }   
+
+        
+    </script>
+    
+        <input type="text" id="search-box">
+        <button id="search" onclick="run();">search</button>
+
+</body>
+</html>
