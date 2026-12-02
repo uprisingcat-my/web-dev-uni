@@ -14,31 +14,67 @@
             fetch(`https://api.tvmaze.com/search/shows?q=${string}`)
             .then(response => response.json())
             .then(data =>{
-                //data is now a JavaScript array of objects
-                console.log(data);
+                // //data is now a JavaScript array of objects
+                // console.log(data);
                 
-                //display each show object
-                data.forEach(item => {
-                    //Access the show object
-                    const showData = item.show;
-                    console.log(showData);
-                    console.log("Name:"+showData.name);
-                    console.log("Language:"+showData.language);
-                    console.log("Genre:"+showData.genres);
-                    console.log("Rating:"+showData.rating.average);
-                    console.log("-----------------------------");
+                // //display each show object
+                // data.forEach(item => {
+                //     //Access the show object
+                //     const showData = item.show;
+                //     console.log(showData);
+                //     console.log("Name:"+showData.name);
+                //     console.log("Language:"+showData.language);
+                //     console.log("Genre:"+showData.genres);
+                //     console.log("Rating:"+showData.rating.average);
+                //     console.log("-----------------------------");
+
+                // create table heading
+                // let html = "<table>"
+                let html="";
+                html += "<table border='1' cellpadding='8'>";
+                html += "<tr>";
+                html += "<th>Poster</th>";
+                html += "<th>Show Name</th>";
+                html += "<th>Language</th>";
+                html += "<th>Genres</th>";
+                html += "<th>Rating</th>";
+
+                //loop through all search results
+
+                data.forEach(item=>{
+                    const show = item.show;
+                    console.log(show.image?.medium);
+                    html+="<tr>";
+                    html+="<td>"+`<img src=${show.image?.medium==null?"#":show.image.medium} width="80px" alt="n/a">`+"</td>";
+                    html+="<td>"+show.name+"</td>";
+                    html+="<td>"+show.language+"</td>";
+                    html+="<td>"+show.genres.join(", ")+"</td>";
+                    html+="<td>"+show.rating.average+"</td>";
+                    html+="</td>";
                 });
+
+                //close table
+                // html += "</table>";
+
+                //display HTML table
+                document.getElementById("result").innerHTML=html;
             })
             .catch(error => {
                 console.log("error",error);
             });
         }   
+        // const button = document.getElementById("#search");
+        // button.addEventListener("click",(e)=>{
+        //     e.preventDefault();
+        //     run();
+        // });
 
-        
     </script>
     
+    <!-- <form> -->
         <input type="text" id="search-box">
         <button id="search" onclick="run();">search</button>
-
+    <!-- </form> -->
+        <table id="result"></table>
 </body>
 </html>
